@@ -5,10 +5,10 @@ info:
     name: Chargebee Support
     url: https://www.chargebee.com
     email: support@chargebee.com
-  version: 2026-11-12.8ccf0f3db732eac5f7c79ffeda97bd8acdf9e0a7
+  version: 2026-12-07.5f08fddc8074
   x-cb-product-catalog-version: 1
   x-cb-api-version: 1
-  x-generated-on: 1794468850970
+  x-generated-on: 1796614655277
 servers:
 - url: "{protocol}://{site}.{environment}:{port}/api/v1"
   variables:
@@ -10095,7 +10095,7 @@ paths:
       summary: Switch gateway
       description: "Switches the gateway in which customer's card information is stored.\n\
         \nThis is applicable only if the payment method is \"card\".  \nThis operation\
-        \ is not supported if the current gateway is Braintree or Stripe.\n"
+        \ is supported only for cards stored in gateways powered by Spreedly.\n"
       operationId: switch_gateway
       parameters:
       - name: chargebee-request-origin-device
