@@ -7,10 +7,10 @@
       "url" : "https://www.chargebee.com",
       "email" : "support@chargebee.com"
     },
-    "version" : "2026-12-07.5f08fddc8074",
+    "version" : "2026-12-15.eff7afbef329",
     "x-cb-product-catalog-version" : 1,
     "x-cb-api-version" : 1,
-    "x-generated-on" : 1796614655277
+    "x-generated-on" : 1797306455753
   },
   "servers" : [ {
     "url" : "{protocol}://{site}.{environment}:{port}/api/v1",
@@ -4293,14 +4293,14 @@
                       "first_name" : {
                         "type" : "string",
                         "deprecated" : false,
-                        "description" : "First name of the customer\n",
+                        "description" : "First name of the customer or their primary point of contact.\n",
                         "maxLength" : 150,
                         "example" : null
                       },
                       "last_name" : {
                         "type" : "string",
                         "deprecated" : false,
-                        "description" : "Last name of the customer\n",
+                        "description" : "Last name of the customer or their primary point of contact.\n",
                         "maxLength" : 150,
                         "example" : null
                       },
@@ -7730,14 +7730,14 @@
                   "first_name" : {
                     "type" : "string",
                     "deprecated" : false,
-                    "description" : "First name of the customer.\n",
+                    "description" : "First name of the customer or their primary point of contact.\n",
                     "maxLength" : 150,
                     "example" : null
                   },
                   "last_name" : {
                     "type" : "string",
                     "deprecated" : false,
-                    "description" : "Last name of the customer.\n",
+                    "description" : "Last name of the customer or their primary point of contact.\n",
                     "maxLength" : 150,
                     "example" : null
                   },
@@ -9305,14 +9305,14 @@
                   "first_name" : {
                     "type" : "string",
                     "deprecated" : false,
-                    "description" : "First name of the customer.\n",
+                    "description" : "First name of the customer or their primary point of contact.\n",
                     "maxLength" : 150,
                     "example" : null
                   },
                   "last_name" : {
                     "type" : "string",
                     "deprecated" : false,
-                    "description" : "Last name of the customer.\n",
+                    "description" : "Last name of the customer or their primary point of contact.\n",
                     "maxLength" : 150,
                     "example" : null
                   },
@@ -19470,14 +19470,14 @@
                       "first_name" : {
                         "type" : "string",
                         "deprecated" : false,
-                        "description" : "First name of the customer. If not provided it will be got from contact information entered in the hosted page\n",
+                        "description" : "First name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page\n",
                         "maxLength" : 150,
                         "example" : null
                       },
                       "last_name" : {
                         "type" : "string",
                         "deprecated" : false,
-                        "description" : "Last name of the customer. If not provided it will be got from contact information entered in the hosted page\n",
+                        "description" : "Last name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page\n",
                         "maxLength" : 150,
                         "example" : null
                       },
@@ -33086,14 +33086,14 @@
           "first_name" : {
             "type" : "string",
             "deprecated" : false,
-            "description" : "First name of the customer\n",
+            "description" : "First name of the customer or their primary point of contact.\n",
             "maxLength" : 150,
             "example" : null
           },
           "last_name" : {
             "type" : "string",
             "deprecated" : false,
-            "description" : "Last name of the customer\n",
+            "description" : "Last name of the customer or their primary point of contact.\n",
             "maxLength" : 150,
             "example" : null
           },
