@@ -5,10 +5,10 @@ info:
     name: Chargebee Support
     url: https://www.chargebee.com
     email: support@chargebee.com
-  version: 2026-12-07.5f08fddc8074
+  version: 2026-12-15.eff7afbef329
   x-cb-product-catalog-version: 1
   x-cb-api-version: 1
-  x-generated-on: 1796614655277
+  x-generated-on: 1797306455753
 servers:
 - url: "{protocol}://{site}.{environment}:{port}/api/v1"
   variables:
@@ -4133,14 +4133,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     company:
@@ -7354,14 +7354,14 @@ paths:
                   type: string
                   deprecated: false
                   description: |
-                    First name of the customer.
+                    First name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 last_name:
                   type: string
                   deprecated: false
                   description: |
-                    Last name of the customer.
+                    Last name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 email:
@@ -8752,14 +8752,14 @@ paths:
                   type: string
                   deprecated: false
                   description: |
-                    First name of the customer.
+                    First name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 last_name:
                   type: string
                   deprecated: false
                   description: |
-                    Last name of the customer.
+                    Last name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 email:
@@ -17794,14 +17794,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        First name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        Last name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     company:
@@ -30654,14 +30654,14 @@ components:
           type: string
           deprecated: false
           description: |
-            First name of the customer
+            First name of the customer or their primary point of contact.
           maxLength: 150
           example: null
         last_name:
           type: string
           deprecated: false
           description: |
-            Last name of the customer
+            Last name of the customer or their primary point of contact.
           maxLength: 150
           example: null
         email:

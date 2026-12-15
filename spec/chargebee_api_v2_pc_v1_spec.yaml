@@ -5,10 +5,10 @@ info:
     name: Chargebee Support
     url: https://www.chargebee.com
     email: support@chargebee.com
-  version: 2026-12-07.5f08fddc8074
-  x-cb-api-version: 2
+  version: 2026-12-15.eff7afbef329
   x-cb-product-catalog-version: 1
-  x-generated-on: 1796614661341
+  x-cb-api-version: 2
+  x-generated-on: 1797306461674
 servers:
 - url: "{protocol}://{site}.{environment}:{port}/api/v2"
   variables:
@@ -3262,14 +3262,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     company:
@@ -10676,14 +10676,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       maxLength: 150
                       example: null
                     company:
@@ -16240,14 +16240,8 @@ paths:
 
                       To specify the termination fee, include a single object in the `subscription_items` array. If not specified, the [default termination fee](/docs/api/contract_terms) is applied (if configured).
                     * end_of_contract_term - Prevents the contract term from renewing and schedules the subscription for cancellation at the end of the contract term.
-                    * specific_date -
-                      Cancels the subscription and contract term on the date specified by `cancel_at`. Sets `action_at_term_end` to `cancel`.
-
-                      **Note** : Contact [Chargebee Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support) to enable this option for your [Chargebee site](https://www.chargebee.com/docs/1.0/sites-intro.html).
-                    * end_of_subscription_billing_term -
-                      Cancels the subscription and contract term at the end of the current billing cycle. Sets `action_at_term_end` to `cancel`.
-
-                      **Note** : Contact [Chargebee Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support) to enable this option for your [Chargebee site](https://www.chargebee.com/docs/1.0/sites-intro.html).
+                    * specific_date - Cancels the subscription and contract term on the date specified by `cancel_at`. Sets `action_at_term_end` to `cancel`.
+                    * end_of_subscription_billing_term - Cancels the subscription and contract term at the end of the current billing cycle. Sets `action_at_term_end` to `cancel`.
                   enum:
                   - terminate_immediately
                   - end_of_contract_term
@@ -19941,7 +19935,7 @@ paths:
         description: |
           optional, string filter
 
-          First name of the customer.
+          First name of the customer or their primary point of contact.
           **Supported operators :**
           is, is_not, starts_with, is_present
 
@@ -19980,7 +19974,7 @@ paths:
         description: |
           optional, string filter
 
-          Last name of the customer.
+          Last name of the customer or their primary point of contact.
           **Supported operators :**
           is, is_not, starts_with, is_present
 
@@ -20993,14 +20987,14 @@ paths:
                   type: string
                   deprecated: false
                   description: |
-                    First name of the customer.
+                    First name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 last_name:
                   type: string
                   deprecated: false
                   description: |
-                    Last name of the customer.
+                    Last name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 email:
@@ -25145,14 +25139,14 @@ paths:
                   type: string
                   deprecated: false
                   description: |
-                    First name of the customer.
+                    First name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 last_name:
                   type: string
                   deprecated: false
                   description: |
-                    Last name of the customer.
+                    Last name of the customer or their primary point of contact.
                   maxLength: 150
                   example: null
                 email:
@@ -39733,6 +39727,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39740,10 +39738,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39769,6 +39763,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39776,10 +39774,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39805,6 +39799,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39812,10 +39810,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39841,6 +39835,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39848,10 +39846,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39877,6 +39871,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39884,10 +39882,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39913,6 +39907,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39920,10 +39918,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39949,6 +39943,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39956,10 +39954,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -39985,6 +39979,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -39992,10 +39990,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40021,6 +40015,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40028,10 +40026,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40057,6 +40051,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40064,10 +40062,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40093,6 +40087,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40100,10 +40098,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40129,6 +40123,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40136,10 +40134,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40165,6 +40159,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40172,10 +40170,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40201,6 +40195,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40208,10 +40206,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40237,6 +40231,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40244,10 +40242,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40752,6 +40746,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40759,10 +40757,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40788,6 +40782,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40795,10 +40793,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40824,6 +40818,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40831,10 +40829,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40860,6 +40854,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40867,10 +40865,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40896,6 +40890,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40903,10 +40901,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40932,6 +40926,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40939,10 +40937,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -40968,6 +40962,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -40975,10 +40973,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41004,6 +40998,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41011,10 +41009,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41040,6 +41034,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41047,10 +41045,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41076,6 +41070,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41083,10 +41081,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41112,6 +41106,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41119,10 +41117,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41148,6 +41142,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41155,10 +41153,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -41184,6 +41178,10 @@ paths:
           type: object
           deprecated: false
           properties:
+            is:
+              type: string
+              minLength: 1
+              example: null
             is_not:
               type: string
               minLength: 1
@@ -41191,10 +41189,6 @@ paths:
             in:
               type: string
               pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
-            is:
-              type: string
-              minLength: 1
               example: null
             not_in:
               type: string
@@ -53407,13 +53401,13 @@ paths:
           deprecated: false
           example: old_inv_001
           properties:
-            in:
-              type: string
-              pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
             is:
               type: string
               minLength: 1
+              example: null
+            in:
+              type: string
+              pattern: "^\\[(.*)(,.*)*\\]$"
               example: null
       - name: payment_reference_number
         in: query
@@ -53436,13 +53430,13 @@ paths:
                 To retrieve the PRN, the API requires either the invoice ID or the payment reference number to be provided by the user. If both values are missing, an error will be returned by the API.
               example: "001234"
               properties:
-                in:
-                  type: string
-                  pattern: "^\\[(.*)(,.*)*\\]$"
-                  example: null
                 is:
                   type: string
                   minLength: 1
+                  example: null
+                in:
+                  type: string
+                  pattern: "^\\[(.*)(,.*)*\\]$"
                   example: null
           example: null
       responses:
@@ -74445,14 +74439,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        First name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        Last name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     company:
@@ -75875,14 +75869,14 @@ paths:
                       type: string
                       deprecated: false
                       description: |
-                        First name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        First name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     last_name:
                       type: string
                       deprecated: false
                       description: |
-                        Last name of the customer. If not provided it will be got from contact information entered in the hosted page
+                        Last name of the customer or their primary point of contact. If not provided it will be got from contact information entered in the hosted page
                       maxLength: 150
                       example: null
                     company:
@@ -86495,14 +86489,8 @@ paths:
 
                       To specify the termination fee, include a single object in the `subscription_items` array. If not specified, the [default termination fee](/docs/api/contract_terms) is applied (if configured).
                     * end_of_contract_term - Prevents the contract term from renewing and schedules the subscription for cancellation at the end of the contract term.
-                    * specific_date -
-                      Cancels the subscription and contract term on the date specified by `cancel_at`. Sets `action_at_term_end` to `cancel`.
-
-                      **Note** : Contact [Chargebee Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support) to enable this option for your [Chargebee site](https://www.chargebee.com/docs/1.0/sites-intro.html).
-                    * end_of_subscription_billing_term -
-                      Cancels the subscription and contract term at the end of the current billing cycle. Sets `action_at_term_end` to `cancel`.
-
-                      **Note** : Contact [Chargebee Support](https://www.chargebee.com/docs/billing/2.0/kb/getting-started/how-to-contact-chargebees-support-team?utm_source=docs_api&utm_medium=content&utm_campaign=support) to enable this option for your [Chargebee site](https://www.chargebee.com/docs/1.0/sites-intro.html).
+                    * specific_date - Cancels the subscription and contract term on the date specified by `cancel_at`. Sets `action_at_term_end` to `cancel`.
+                    * end_of_subscription_billing_term - Cancels the subscription and contract term at the end of the current billing cycle. Sets `action_at_term_end` to `cancel`.
                   enum:
                   - terminate_immediately
                   - end_of_contract_term
@@ -101833,13 +101821,13 @@ paths:
           deprecated: false
           example: day-pass-USD
           properties:
-            in:
-              type: string
-              pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
             is:
               type: string
               minLength: 1
+              example: null
+            in:
+              type: string
+              pattern: "^\\[(.*)(,.*)*\\]$"
               example: null
       responses:
         "200":
@@ -107156,8 +107144,13 @@ paths:
                 \ is deleted\n* `order_resent` - Triggered when order is resent\n\
                 * `quote_created` - Triggered when quote is created\n* `quote_updated`\
                 \ - Triggered when quote is updated\n* `quote_deleted` - Triggered\
-                \ when quote is deleted\n* `tax_withheld_recorded` - Triggered when\
-                \ a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
+                \ when quote is deleted\n* `quote_signature_created` - Triggered when\
+                \ an e-signature request is created for a quote\n* `quote_signature_updated`\
+                \ - Triggered when a quote e-signature request is updated\n* `quote_signature_signed`\
+                \ - Triggered when a quote e-signature request is signed\n* `quote_signature_declined`\
+                \ - Triggered when a quote e-signature request is declined\n* `quote_signature_cancelled`\
+                \ - Triggered when a quote e-signature request is cancelled\n* `tax_withheld_recorded`\
+                \ - Triggered when a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
                 \ - Triggered when a tax withheld is deleted\n* `tax_withheld_refunded`\
                 \ - Sent when a tax withheld refund is made\n* `gift_scheduled` -\
                 \ Triggered when a new gift is created\n* `gift_unclaimed` - Triggered\
@@ -107354,6 +107347,11 @@ paths:
               - quote_created
               - quote_updated
               - quote_deleted
+              - quote_signature_created
+              - quote_signature_updated
+              - quote_signature_signed
+              - quote_signature_declined
+              - quote_signature_cancelled
               - tax_withheld_recorded
               - tax_withheld_deleted
               - tax_withheld_refunded
@@ -107569,8 +107567,13 @@ paths:
                 \ is deleted\n* `order_resent` - Triggered when order is resent\n\
                 * `quote_created` - Triggered when quote is created\n* `quote_updated`\
                 \ - Triggered when quote is updated\n* `quote_deleted` - Triggered\
-                \ when quote is deleted\n* `tax_withheld_recorded` - Triggered when\
-                \ a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
+                \ when quote is deleted\n* `quote_signature_created` - Triggered when\
+                \ an e-signature request is created for a quote\n* `quote_signature_updated`\
+                \ - Triggered when a quote e-signature request is updated\n* `quote_signature_signed`\
+                \ - Triggered when a quote e-signature request is signed\n* `quote_signature_declined`\
+                \ - Triggered when a quote e-signature request is declined\n* `quote_signature_cancelled`\
+                \ - Triggered when a quote e-signature request is cancelled\n* `tax_withheld_recorded`\
+                \ - Triggered when a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
                 \ - Triggered when a tax withheld is deleted\n* `tax_withheld_refunded`\
                 \ - Sent when a tax withheld refund is made\n* `gift_scheduled` -\
                 \ Triggered when a new gift is created\n* `gift_unclaimed` - Triggered\
@@ -107767,6 +107770,11 @@ paths:
               - quote_created
               - quote_updated
               - quote_deleted
+              - quote_signature_created
+              - quote_signature_updated
+              - quote_signature_signed
+              - quote_signature_declined
+              - quote_signature_cancelled
               - tax_withheld_recorded
               - tax_withheld_deleted
               - tax_withheld_refunded
@@ -107982,8 +107990,13 @@ paths:
                 \ is deleted\n* `order_resent` - Triggered when order is resent\n\
                 * `quote_created` - Triggered when quote is created\n* `quote_updated`\
                 \ - Triggered when quote is updated\n* `quote_deleted` - Triggered\
-                \ when quote is deleted\n* `tax_withheld_recorded` - Triggered when\
-                \ a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
+                \ when quote is deleted\n* `quote_signature_created` - Triggered when\
+                \ an e-signature request is created for a quote\n* `quote_signature_updated`\
+                \ - Triggered when a quote e-signature request is updated\n* `quote_signature_signed`\
+                \ - Triggered when a quote e-signature request is signed\n* `quote_signature_declined`\
+                \ - Triggered when a quote e-signature request is declined\n* `quote_signature_cancelled`\
+                \ - Triggered when a quote e-signature request is cancelled\n* `tax_withheld_recorded`\
+                \ - Triggered when a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
                 \ - Triggered when a tax withheld is deleted\n* `tax_withheld_refunded`\
                 \ - Sent when a tax withheld refund is made\n* `gift_scheduled` -\
                 \ Triggered when a new gift is created\n* `gift_unclaimed` - Triggered\
@@ -108180,6 +108193,11 @@ paths:
               - quote_created
               - quote_updated
               - quote_deleted
+              - quote_signature_created
+              - quote_signature_updated
+              - quote_signature_signed
+              - quote_signature_declined
+              - quote_signature_cancelled
               - tax_withheld_recorded
               - tax_withheld_deleted
               - tax_withheld_refunded
@@ -108244,7 +108262,7 @@ paths:
               - chargeback_initiated
               - chargeback_won
               - chargeback_lost
-              pattern: "^\\[(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost)(,(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost))*\\\
+              pattern: "^\\[(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|quote_signature_created|quote_signature_updated|quote_signature_signed|quote_signature_declined|quote_signature_cancelled|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost)(,(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|quote_signature_created|quote_signature_updated|quote_signature_signed|quote_signature_declined|quote_signature_cancelled|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost))*\\\
                 ]$"
               example: null
             not_in:
@@ -108397,8 +108415,13 @@ paths:
                 \ is deleted\n* `order_resent` - Triggered when order is resent\n\
                 * `quote_created` - Triggered when quote is created\n* `quote_updated`\
                 \ - Triggered when quote is updated\n* `quote_deleted` - Triggered\
-                \ when quote is deleted\n* `tax_withheld_recorded` - Triggered when\
-                \ a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
+                \ when quote is deleted\n* `quote_signature_created` - Triggered when\
+                \ an e-signature request is created for a quote\n* `quote_signature_updated`\
+                \ - Triggered when a quote e-signature request is updated\n* `quote_signature_signed`\
+                \ - Triggered when a quote e-signature request is signed\n* `quote_signature_declined`\
+                \ - Triggered when a quote e-signature request is declined\n* `quote_signature_cancelled`\
+                \ - Triggered when a quote e-signature request is cancelled\n* `tax_withheld_recorded`\
+                \ - Triggered when a tax withheld is recorded for an invoice\n* `tax_withheld_deleted`\
                 \ - Triggered when a tax withheld is deleted\n* `tax_withheld_refunded`\
                 \ - Sent when a tax withheld refund is made\n* `gift_scheduled` -\
                 \ Triggered when a new gift is created\n* `gift_unclaimed` - Triggered\
@@ -108595,6 +108618,11 @@ paths:
               - quote_created
               - quote_updated
               - quote_deleted
+              - quote_signature_created
+              - quote_signature_updated
+              - quote_signature_signed
+              - quote_signature_declined
+              - quote_signature_cancelled
               - tax_withheld_recorded
               - tax_withheld_deleted
               - tax_withheld_refunded
@@ -108659,7 +108687,7 @@ paths:
               - chargeback_initiated
               - chargeback_won
               - chargeback_lost
-              pattern: "^\\[(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost)(,(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost))*\\\
+              pattern: "^\\[(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|quote_signature_created|quote_signature_updated|quote_signature_signed|quote_signature_declined|quote_signature_cancelled|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost)(,(plan_created|plan_updated|plan_deleted|addon_created|addon_updated|addon_deleted|coupon_created|coupon_updated|coupon_deleted|coupon_set_created|coupon_set_updated|coupon_set_deleted|coupon_codes_added|coupon_codes_deleted|coupon_codes_updated|customer_created|customer_changed|customer_deleted|customer_moved_out|customer_moved_in|promotional_credits_added|promotional_credits_deducted|subscription_created|subscription_created_with_backdating|subscription_started|subscription_trial_end_reminder|subscription_activated|subscription_activated_with_backdating|subscription_changed|subscription_trial_extended|mrr_updated|subscription_changed_with_backdating|subscription_cancellation_scheduled|subscription_cancellation_reminder|subscription_cancelled|subscription_canceled_with_backdating|subscription_reactivated|subscription_reactivated_with_backdating|subscription_renewed|subscription_items_renewed|subscription_scheduled_cancellation_removed|subscription_changes_scheduled|subscription_scheduled_changes_removed|subscription_shipping_address_updated|subscription_deleted|subscription_paused|subscription_pause_scheduled|subscription_scheduled_pause_removed|subscription_resumed|subscription_resumption_scheduled|subscription_scheduled_resumption_removed|subscription_advance_invoice_schedule_added|subscription_advance_invoice_schedule_updated|subscription_advance_invoice_schedule_removed|pending_invoice_created|pending_invoice_updated|invoice_generated|invoice_generated_with_backdating|invoice_updated|invoice_deleted|credit_note_created|credit_note_created_with_backdating|credit_note_updated|credit_note_deleted|einvoice_created|einvoice_updated|subscription_renewal_reminder|transaction_created|transaction_updated|transaction_deleted|payment_succeeded|payment_failed|dunning_updated|retry_segment_assigned|payment_refunded|refund_failed|payment_initiated|refund_initiated|netd_payment_due_reminder|authorization_succeeded|authorization_voided|card_added|card_updated|card_expiry_reminder|card_expired|card_deleted|payment_source_added|payment_source_updated|payment_source_deleted|payment_source_expiring|payment_source_expired|payment_source_locally_deleted|virtual_bank_account_added|virtual_bank_account_updated|virtual_bank_account_deleted|token_created|token_consumed|token_expired|unbilled_charges_created|unbilled_charges_voided|unbilled_charges_deleted|unbilled_charges_invoiced|order_created|order_updated|order_cancelled|order_delivered|order_returned|order_ready_to_process|order_ready_to_ship|order_deleted|order_resent|quote_created|quote_updated|quote_deleted|quote_signature_created|quote_signature_updated|quote_signature_signed|quote_signature_declined|quote_signature_cancelled|tax_withheld_recorded|tax_withheld_deleted|tax_withheld_refunded|gift_scheduled|gift_unclaimed|gift_claimed|gift_expired|gift_cancelled|gift_updated|hierarchy_created|hierarchy_deleted|payment_intent_created|payment_intent_updated|contract_term_created|contract_term_renewed|contract_term_terminated|contract_term_completed|contract_term_cancelled|voucher_created|voucher_expired|voucher_create_failed|subscription_ramp_created|subscription_ramp_deleted|subscription_ramp_applied|subscription_ramp_drafted|subscription_ramp_updated|subscription_moved_in|subscription_moved_out|subscription_movement_failed|omnichannel_subscription_created|omnichannel_subscription_item_renewed|omnichannel_subscription_item_downgrade_scheduled|omnichannel_subscription_item_scheduled_downgrade_removed|omnichannel_subscription_item_downgraded|omnichannel_subscription_item_expired|omnichannel_subscription_item_cancellation_scheduled|omnichannel_subscription_item_scheduled_cancellation_removed|omnichannel_subscription_item_resubscribed|omnichannel_subscription_item_upgraded|omnichannel_subscription_item_cancelled|omnichannel_subscription_imported|omnichannel_subscription_item_grace_period_started|omnichannel_subscription_item_grace_period_expired|omnichannel_subscription_item_dunning_started|omnichannel_subscription_item_dunning_expired|rule_created|rule_updated|rule_deleted|record_purchase_failed|omnichannel_subscription_item_change_scheduled|omnichannel_subscription_item_scheduled_change_removed|omnichannel_subscription_item_reactivated|sales_order_created|sales_order_updated|omnichannel_subscription_item_changed|omnichannel_subscription_item_paused|omnichannel_subscription_item_resumed|omnichannel_one_time_order_created|omnichannel_one_time_order_item_cancelled|omnichannel_subscription_item_pause_scheduled|vault_token_created|vault_token_updated|vault_token_deleted|chargeback_initiated|chargeback_won|chargeback_lost))*\\\
                 ]$"
               example: null
       - name: source
@@ -112386,7 +112414,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       example: John
                       properties:
                         is:
@@ -112412,7 +112440,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       example: Clint
                       properties:
                         is:
@@ -117918,7 +117946,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       example: John
                       properties:
                         is:
@@ -117944,7 +117972,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       example: Clint
                       properties:
                         is:
@@ -120326,7 +120354,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        First name of the customer
+                        First name of the customer or their primary point of contact.
                       example: John
                       properties:
                         is:
@@ -120352,7 +120380,7 @@ paths:
                       type: object
                       deprecated: false
                       description: |
-                        Last name of the customer
+                        Last name of the customer or their primary point of contact.
                       example: Clint
                       properties:
                         is:
@@ -122176,13 +122204,13 @@ paths:
                     List of itemPrice ids for which these coupons are applicable.
                   example: day-pass-USD
                   properties:
-                    in:
-                      type: string
-                      pattern: "^\\[(.*)(,.*)*\\]$"
-                      example: null
                     is:
                       type: string
                       minLength: 1
+                      example: null
+                    in:
+                      type: string
+                      pattern: "^\\[(.*)(,.*)*\\]$"
                       example: null
                 coupon:
                   type: object
@@ -138310,13 +138338,13 @@ paths:
           deprecated: false
           example: HmaT0avT2mtbTL3mR
           properties:
-            in:
-              type: string
-              pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
             is:
               type: string
               minLength: 1
+              example: null
+            in:
+              type: string
+              pattern: "^\\[(.*)(,.*)*\\]$"
               example: null
       - name: reference_id
         in: query
@@ -138338,13 +138366,13 @@ paths:
           deprecated: false
           example: einvoice_ref_123
           properties:
-            in:
-              type: string
-              pattern: "^\\[(.*)(,.*)*\\]$"
-              example: null
             is:
               type: string
               minLength: 1
+              example: null
+            in:
+              type: string
+              pattern: "^\\[(.*)(,.*)*\\]$"
               example: null
       - name: updated_at
         in: query
@@ -140793,6 +140821,11 @@ paths:
                     - quote_created
                     - quote_updated
                     - quote_deleted
+                    - quote_signature_created
+                    - quote_signature_updated
+                    - quote_signature_signed
+                    - quote_signature_declined
+                    - quote_signature_cancelled
                     - tax_withheld_recorded
                     - tax_withheld_deleted
                     - tax_withheld_refunded
@@ -141465,6 +141498,11 @@ paths:
                     - quote_created
                     - quote_updated
                     - quote_deleted
+                    - quote_signature_created
+                    - quote_signature_updated
+                    - quote_signature_signed
+                    - quote_signature_declined
+                    - quote_signature_cancelled
                     - tax_withheld_recorded
                     - tax_withheld_deleted
                     - tax_withheld_refunded
@@ -148592,12 +148630,31 @@ components:
           format: unix-time
           deprecated: false
           example: null
+        quote_id:
+          type: string
+          deprecated: false
+          maxLength: 50
+          example: null
+        quote_version:
+          type: integer
+          format: int32
+          default: 1
+          deprecated: false
+          example: null
+        customer_id:
+          type: string
+          deprecated: false
+          maxLength: 50
+          example: null
       required:
       - created_at
       - customer_acceptance_method
+      - customer_id
       - id
       - modified_at
+      - quote_id
       - quote_type
+      - quote_version
       - status
       example: null
     CreditNote:
@@ -148608,18 +148665,36 @@ components:
 
         ### Credit Note Types
 
-        Credit notes in Chargebee are categorized into three types:
-        1. `adjustment`: Adjustment credit notes are used to adjust the amount of an existing invoice in the `payment_due` or `not_paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status). Use this type of credit note to reduce the invoice amount, typically as a discount to the customer.
+        Credit notes in Chargebee are categorized into three types.
+
+        #### `adjustment`
+
+        Adjustment credit notes are used to adjust the amount of an existing invoice in the `payment_due` or `not_paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status). Use this type of credit note to reduce the invoice amount, typically as a discount to the customer.
 
         Adjustment credit notes are automatically created in the following cases:
 
         * When an invoice is written off.
-        * When a subscription is modified with proration enabled, and the invoice for the current term is in the `payment_due` or `not_paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status). 2. `refundable`: Refundable credit notes allow you to return a certain amount to the customer. These credits can be:
+        * When a subscription is modified with proration enabled, and the invoice for the current term is in the `payment_due` or `not_paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status).
+
+        #### `refundable`
+
+        Refundable credit notes allow you to return a certain amount to the customer. These credits can be:
+
         * Retained for automatic application on future invoices.
         * Applied to existing unpaid invoices.
-        * Refunded to the customer. Refundable credit notes are automatically created in the following cases:
+        * Refunded to the customer.
+
+        Refundable credit notes are automatically created in the following cases:
+
         * When an invoice is refunded.
-        * When a subscription is changed or canceled with proration enabled, the invoice for the current term is in the `paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status). Refundable credits are applied to future invoices or can be refunded to the original payment method. 3. `store`: Store credit notes are created for `paid` or `partially_paid` invoice [status](/docs/api/v2/pcv-1/invoices/invoice-object#status) during subscription changes, such as upgrades, downgrades, or cancellations. Key characteristics of store credits:
+        * When a subscription is changed or canceled with proration enabled, the invoice for the current term is in the `paid` [status](/docs/api/v2/pcv-1/invoices/invoice-object#status). Refundable credits are applied to future invoices or can be refunded to the original payment method.
+
+        #### `store`
+
+        Store credit notes are created for `paid` or `partially_paid` invoice [status](/docs/api/v2/pcv-1/invoices/invoice-object#status) during subscription changes, such as upgrades, downgrades, or cancellations.
+
+        Key characteristics of store credits:
+
         * No tax component is included at the time of creation.
         * A credit note document is generated, similar to refundable credits.
         * Store credits are applied before tax calculations on future invoices.
@@ -148633,6 +148708,13 @@ components:
         be used (which will be *null*
         if the credit note has lines from multiple subscriptions).
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this credit note belongs to. This is always the same as the brand of the invoice referenced by `reference_invoice_id`. It cannot be set independently.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -149000,13 +149082,6 @@ components:
             \ Catalog 1.0, all the site data is tied to this business entity.  \n\
             **Note**\n\n[Multiple Business Entities](/docs/api/getting-started) is\
             \ a feature available only on Product Catalog 2.0.\n"
-          maxLength: 50
-          example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this credit note belongs to. This is always the same as the brand of the invoice referenced by `reference_invoice_id`. It cannot be set independently.
           maxLength: 50
           example: null
         line_items:
@@ -152274,6 +152349,13 @@ components:
         \ with values from the request.\n* **Sites created on or after March 1, 2014**\
         \ : updating the card doesn't change the `billing_address` and `vat_number`.\n"
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this customer belongs to. The brand is assigned when the customer is created. When none is specified, the customer is linked to the default brand defined for the site.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -152285,14 +152367,14 @@ components:
           type: string
           deprecated: false
           description: |
-            First name of the customer
+            First name of the customer or their primary point of contact.
           maxLength: 150
           example: null
         last_name:
           type: string
           deprecated: false
           description: |
-            Last name of the customer
+            Last name of the customer or their primary point of contact.
           maxLength: 150
           example: null
         email:
@@ -152908,13 +152990,6 @@ components:
             \ when not provided.  \n**Tip:**\n\nIf there are additional entity identifiers\
             \ for the customer not associated with the `vat_number`, they can be provided\
             \ as the `entity_identifiers[]` array.\n"
-          maxLength: 50
-          example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this customer belongs to. The brand is assigned when the customer is created. When none is specified, the customer is linked to the default brand defined for the site.
           maxLength: 50
           example: null
         billing_address:
@@ -161115,6 +161190,11 @@ components:
           - quote_created
           - quote_updated
           - quote_deleted
+          - quote_signature_created
+          - quote_signature_updated
+          - quote_signature_signed
+          - quote_signature_declined
+          - quote_signature_cancelled
           - tax_withheld_recorded
           - tax_withheld_deleted
           - tax_withheld_refunded
@@ -161398,6 +161478,11 @@ components:
       - quote_created
       - quote_updated
       - quote_deleted
+      - quote_signature_created
+      - quote_signature_updated
+      - quote_signature_signed
+      - quote_signature_declined
+      - quote_signature_cancelled
       - tax_withheld_recorded
       - tax_withheld_deleted
       - tax_withheld_refunded
@@ -163435,6 +163520,13 @@ components:
 
         When an embedded hosted page is cancelled by your end user, the **content** attribute will have the unmodified details of customer, subscription and card resources.
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this hosted page belongs to. Unless a brand was specified in the request, this is the brand of the customer or subscription the hosted page was created for.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -163590,13 +163682,6 @@ components:
             \ a feature available only on Product Catalog 2.0.\n"
           maxLength: 50
           example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this hosted page belongs to. Unless a brand was specified in the request, this is the brand of the customer or subscription the hosted page was created for.
-          maxLength: 50
-          example: null
       required:
       - embed
       example: null
@@ -163717,6 +163802,13 @@ components:
         \ [line_items](/docs/api/invoices/invoice-object#line_items)\n*subscription_id*\n\
         attribute should be referred.\n"
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this invoice belongs to. Depending on whether the invoice was created directly for a customer or for a subscription, this is the brand of the customer or the subscription respectively. It is always inherited and cannot be set on the invoice itself.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -164193,13 +164285,6 @@ components:
             \ Catalog 1.0, all the site data is tied to this business entity.  \n\
             **Note**\n\n[Multiple Business Entities](/docs/api/getting-started) is\
             \ a feature available only on Product Catalog 2.0.\n"
-          maxLength: 50
-          example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this invoice belongs to. Depending on whether the invoice was created directly for a customer or for a subscription, this is the brand of the customer or the subscription respectively. It is always inherited and cannot be set on the invoice itself.
           maxLength: 50
           example: null
         exchange_rates:
@@ -169723,10 +169808,13 @@ components:
               $ref: "#/components/schemas/Subscription"
             card:
               $ref: "#/components/schemas/Card"
+            payment_intent:
+              $ref: "#/components/schemas/PaymentIntent"
           required:
           - card
           - customer
           - invoice
+          - payment_intent
           - subscription
           - transaction
           example: null
@@ -169785,10 +169873,13 @@ components:
               $ref: "#/components/schemas/Subscription"
             card:
               $ref: "#/components/schemas/Card"
+            payment_intent:
+              $ref: "#/components/schemas/PaymentIntent"
           required:
           - card
           - customer
           - invoice
+          - payment_intent
           - subscription
           - transaction
           example: null
@@ -169818,6 +169909,13 @@ components:
 
         All `payment_intent`s with `status` as `inited`, `in_progress` or `authorized` become `expired` after an **hour** automatically.
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this payment intent belongs to. Unless a brand was specified in the request, this is the brand of the customer the payment intent was created for.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -170105,13 +170203,6 @@ components:
             \ Catalog 1.0, all the site data is tied to this business entity.  \n\
             **Note**\n\n[Multiple Business Entities](/docs/api/getting-started) is\
             \ a feature available only on Product Catalog 2.0.\n"
-          maxLength: 50
-          example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this payment intent belongs to. Unless a brand was specified in the request, this is the brand of the customer the payment intent was created for.
           maxLength: 50
           example: null
         active_payment_attempt:
@@ -172985,10 +173076,13 @@ components:
               $ref: "#/components/schemas/Subscription"
             card:
               $ref: "#/components/schemas/Card"
+            payment_intent:
+              $ref: "#/components/schemas/PaymentIntent"
           required:
           - card
           - customer
           - invoice
+          - payment_intent
           - subscription
           - transaction
           example: null
@@ -175182,6 +175276,17 @@ components:
       - backdating_subscriptions_and_invoices
       - subscription_reactivation
       - trial_end_actions
+      - flexible_monthly_recurring_revenue
+      - pause_subscription
+      - sub_cancelation
+      - gift_subscription
+      - account_hierarchy
+      - billing_coupon_preferences
+      - price_override
+      - contract_terms
+      - consolidated_invoicing
+      - advanced_invoices
+      - auto_adjust_low_amount_due_invoices
       example: null
     PreferenceVariant:
       type: object
@@ -177912,6 +178017,256 @@ components:
       required:
       - sub_total
       example: null
+    QuoteSignatureCancelledEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the event
+          example: null
+        occurred_at:
+          type: integer
+          format: int64
+          description: Timestamp of the event
+          example: null
+        source:
+          type: string
+          description: Source of the event
+          example: null
+        object:
+          type: string
+          description: The object of the event
+          example: null
+        api_version:
+          type: string
+          description: API version
+          example: null
+        event_type:
+          type: string
+          description: Type of the event
+          example: null
+        webhook_status:
+          type: string
+          description: Status of webhook
+          example: null
+        content:
+          type: object
+          properties:
+            cpq_quote_signature:
+              $ref: "#/components/schemas/CpqQuoteSignature"
+          required:
+          - cpq_quote_signature
+          example: null
+      required:
+      - api_version
+      - content
+      - event_type
+      - id
+      - object
+      - occurred_at
+      - source
+      - webhook_status
+      example: null
+    QuoteSignatureCreatedEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the event
+          example: null
+        occurred_at:
+          type: integer
+          format: int64
+          description: Timestamp of the event
+          example: null
+        source:
+          type: string
+          description: Source of the event
+          example: null
+        object:
+          type: string
+          description: The object of the event
+          example: null
+        api_version:
+          type: string
+          description: API version
+          example: null
+        event_type:
+          type: string
+          description: Type of the event
+          example: null
+        webhook_status:
+          type: string
+          description: Status of webhook
+          example: null
+        content:
+          type: object
+          properties:
+            cpq_quote_signature:
+              $ref: "#/components/schemas/CpqQuoteSignature"
+          required:
+          - cpq_quote_signature
+          example: null
+      required:
+      - api_version
+      - content
+      - event_type
+      - id
+      - object
+      - occurred_at
+      - source
+      - webhook_status
+      example: null
+    QuoteSignatureDeclinedEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the event
+          example: null
+        occurred_at:
+          type: integer
+          format: int64
+          description: Timestamp of the event
+          example: null
+        source:
+          type: string
+          description: Source of the event
+          example: null
+        object:
+          type: string
+          description: The object of the event
+          example: null
+        api_version:
+          type: string
+          description: API version
+          example: null
+        event_type:
+          type: string
+          description: Type of the event
+          example: null
+        webhook_status:
+          type: string
+          description: Status of webhook
+          example: null
+        content:
+          type: object
+          properties:
+            cpq_quote_signature:
+              $ref: "#/components/schemas/CpqQuoteSignature"
+          required:
+          - cpq_quote_signature
+          example: null
+      required:
+      - api_version
+      - content
+      - event_type
+      - id
+      - object
+      - occurred_at
+      - source
+      - webhook_status
+      example: null
+    QuoteSignatureSignedEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the event
+          example: null
+        occurred_at:
+          type: integer
+          format: int64
+          description: Timestamp of the event
+          example: null
+        source:
+          type: string
+          description: Source of the event
+          example: null
+        object:
+          type: string
+          description: The object of the event
+          example: null
+        api_version:
+          type: string
+          description: API version
+          example: null
+        event_type:
+          type: string
+          description: Type of the event
+          example: null
+        webhook_status:
+          type: string
+          description: Status of webhook
+          example: null
+        content:
+          type: object
+          properties:
+            cpq_quote_signature:
+              $ref: "#/components/schemas/CpqQuoteSignature"
+          required:
+          - cpq_quote_signature
+          example: null
+      required:
+      - api_version
+      - content
+      - event_type
+      - id
+      - object
+      - occurred_at
+      - source
+      - webhook_status
+      example: null
+    QuoteSignatureUpdatedEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The ID of the event
+          example: null
+        occurred_at:
+          type: integer
+          format: int64
+          description: Timestamp of the event
+          example: null
+        source:
+          type: string
+          description: Source of the event
+          example: null
+        object:
+          type: string
+          description: The object of the event
+          example: null
+        api_version:
+          type: string
+          description: API version
+          example: null
+        event_type:
+          type: string
+          description: Type of the event
+          example: null
+        webhook_status:
+          type: string
+          description: Status of webhook
+          example: null
+        content:
+          type: object
+          properties:
+            cpq_quote_signature:
+              $ref: "#/components/schemas/CpqQuoteSignature"
+          required:
+          - cpq_quote_signature
+          example: null
+      required:
+      - api_version
+      - content
+      - event_type
+      - id
+      - object
+      - occurred_at
+      - source
+      - webhook_status
+      example: null
     QuoteUpdatedEvent:
       type: object
       properties:
@@ -180395,6 +180750,13 @@ components:
         , [Coupon Sets](/docs/api/v2/pcv-1/coupon_sets)\n, [Coupon Codes](/docs/api/v2/pcv-1/coupon_codes)\n\
         .\n"
       properties:
+        brand_id:
+          type: string
+          deprecated: false
+          description: |
+            The unique ID of the [brand](/docs/api/brands) this subscription belongs to. This is the brand of the customer the subscription was created for, unless a different brand was specified in the create request.
+          maxLength: 50
+          example: null
         id:
           type: string
           deprecated: false
@@ -181028,13 +181390,6 @@ components:
           deprecated: false
           description: |
             Specifies whether a cancelled subscription is decommissioned or not
-          example: null
-        brand_id:
-          type: string
-          deprecated: false
-          description: |
-            The unique ID of the [brand](/docs/api/brands) this subscription belongs to. This is the brand of the customer the subscription was created for, unless a different brand was specified in the create request.
-          maxLength: 50
           example: null
         addons:
           type: array
@@ -189748,6 +190103,11 @@ components:
             - quote_created
             - quote_updated
             - quote_deleted
+            - quote_signature_created
+            - quote_signature_updated
+            - quote_signature_signed
+            - quote_signature_declined
+            - quote_signature_cancelled
             - tax_withheld_recorded
             - tax_withheld_deleted
             - tax_withheld_refunded
@@ -191488,6 +191848,21 @@ webhooks:
         "200":
           description: Webhook received successfully
       deprecated: false
+  quote_signature_cancelled:
+    post:
+      summary: "Triggered when a quote e-signature request is cancelled, e.g. when\
+        \ the signature provider reports an error for the request."
+      operationId: onQuote_signature_cancelledWebhook
+      requestBody:
+        description: Payload for quote_signature_cancelled event
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteSignatureCancelledEvent"
+      responses:
+        "200":
+          description: Webhook received successfully
+      deprecated: false
   subscription_scheduled_resumption_removed:
     description: |
       Triggered when scheduled resumption is removed for the subscription.
@@ -192408,6 +192783,21 @@ webhooks:
         "200":
           description: Webhook received successfully
       deprecated: false
+  quote_signature_updated:
+    post:
+      summary: "Triggered when a quote e-signature request is updated, e.g. regenerated\
+        \ for a new quote version, activated, or its signer details change."
+      operationId: onQuote_signature_updatedWebhook
+      requestBody:
+        description: Payload for quote_signature_updated event
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteSignatureUpdatedEvent"
+      responses:
+        "200":
+          description: Webhook received successfully
+      deprecated: false
   subscription_scheduled_pause_removed:
     description: |
       Triggered when scheduled pause is removed for the subscription.
@@ -192577,6 +192967,20 @@ webhooks:
           application/json:
             schema:
               $ref: "#/components/schemas/AddonUpdatedEvent"
+      responses:
+        "200":
+          description: Webhook received successfully
+      deprecated: false
+  quote_signature_signed:
+    post:
+      summary: Triggered when a quote e-signature request is signed.
+      operationId: onQuote_signature_signedWebhook
+      requestBody:
+        description: Payload for quote_signature_signed event
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteSignatureSignedEvent"
       responses:
         "200":
           description: Webhook received successfully
@@ -192878,6 +193282,20 @@ webhooks:
           application/json:
             schema:
               $ref: "#/components/schemas/CreditNoteUpdatedEvent"
+      responses:
+        "200":
+          description: Webhook received successfully
+      deprecated: false
+  quote_signature_created:
+    post:
+      summary: Triggered when an e-signature request is created for a quote.
+      operationId: onQuote_signature_createdWebhook
+      requestBody:
+        description: Payload for quote_signature_created event
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteSignatureCreatedEvent"
       responses:
         "200":
           description: Webhook received successfully
@@ -193437,6 +193855,20 @@ webhooks:
           application/json:
             schema:
               $ref: "#/components/schemas/CardUpdatedEvent"
+      responses:
+        "200":
+          description: Webhook received successfully
+      deprecated: false
+  quote_signature_declined:
+    post:
+      summary: Triggered when a quote e-signature request is declined.
+      operationId: onQuote_signature_declinedWebhook
+      requestBody:
+        description: Payload for quote_signature_declined event
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteSignatureDeclinedEvent"
       responses:
         "200":
           description: Webhook received successfully
